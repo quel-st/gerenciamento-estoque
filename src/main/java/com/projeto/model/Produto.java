@@ -40,5 +40,33 @@ public class Produto {
     @JoinColumn(name = "id_categoria")
     private Categoria categoria;
 
+
+
+    // Retorna o UUID utilizado para identificar o produto.
+    public UUID getId() {
+        return id;
+    }
+
+    // Retorna o nome do produto.
+    public String getNome() {
+        return nome;
+    }
+
+    // Retorna o preço do produto.
+    public Float getPreco() {
+        return preco;
+    }
+
+    // Retorna a quantidade disponível no estoque.
+    public Long getQtd() {
+        return qtd;
+    }
+
+    // Retorna a categoria relacionada ao produto.
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+
 }
 
