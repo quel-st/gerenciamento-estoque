@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.UUID;
+import java.util.ArrayList;
 
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -74,5 +75,42 @@ public class ProdutoService {
         if (qtd == null || qtd < 0) {
             throw new IllegalArgumentException("A quantidade deve ser maior ou igual a zero.");
         }
+    }
+
+    // filtros por preço 
+    public List<Map<String, Object>> filtrar(
+        BigDecimal precoMin,
+        BigDecimal precoMax,
+        Integer qtdMin,
+        Integer qtdMax) {
+
+    StringBuilder sql = new StringBuilder(
+            "SELECT id, nome, preco, qtd FROM produto WHERE 1=1");
+
+    List<Object> parametros = new ArrayList<>();
+
+    if (precoMin != null) {
+        sql.append(" AND preco >= ?");
+        parametros.add(precoMin);
+    }
+
+    if (precoMax != null) {
+        sql.append(" AND preco <= ?");
+        parametros.add(precoMax);
+    }
+
+    if (qtdMin != null) {
+        sql.append(" AND qtd >= ?");
+        parametros.add(qtdMin);
+    }
+
+    if (qtdMax != null) {
+        sql.append(" AND qtd <= ?");
+        parametros.add(qtdMax);
+    }
+
+    sql.append(" ORDER BY nome ASC");
+
+    return jdbcTemplate.queryForList(sql.toString(), parametros.toArray());
     }
 }

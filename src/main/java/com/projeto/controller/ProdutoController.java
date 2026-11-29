@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.projeto.service.ProdutoService;
 
@@ -72,5 +74,16 @@ public class ProdutoController {
     }
 
     public record ProdutoRequest(String nome, BigDecimal preco, Integer qtd) {
+    }
+
+
+    // filtro por preço
+    @GetMapping("/filtros")
+    public List<Map<String, Object>> filtrar(
+        @RequestParam(required = false) BigDecimal precoMin,
+        @RequestParam(required = false) BigDecimal precoMax,
+        @RequestParam(required = false) Integer qtdMin,
+        @RequestParam(required = false) Integer qtdMax) {
+    return produtoService.filtrar(precoMin, precoMax, qtdMin, qtdMax);
     }
 }
