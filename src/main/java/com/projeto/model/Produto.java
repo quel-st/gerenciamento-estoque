@@ -25,6 +25,7 @@ public class Produto {
     @Column(name = "\"nome\"")
     private String nome;
 
+    @Column(name = "\"preco\"")
     private Float preco;
 
     @Column(name = "\"qtd\"")
